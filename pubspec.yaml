@@ -36,7 +36,24 @@ dependencies:
   cupertino_icons: ^1.0.8
   http: ^1.7.0
   crop_disease_detector_app:
-    path: ../CropDiseaseProject/crop-disease-detector-app
+    git:
+      url: https://github.com/molisaileti-glitch/crop-disease-detector-app.git
+      ref: 4af3507ad645c0ebe555bb9de500d39fbbcddd4f
+  student_management_app:
+    git:
+      url: https://github.com/molisaileti-glitch/student-management--frontend.git
+      ref: d3e75c20795ce0c22a045545c8512e027a0b9e4e
+  pesa_tracker:
+    git:
+      url: https://github.com/molisaileti-glitch/tembo-fedha-frontend.git
+      ref: 00feb0f1236d4ab4e5acfcec23c8d9abcd19fd01
+
+# SMS requires v11. Keep the override in the host, not in standalone Crop.
+dependency_overrides:
+  flutter_secure_storage: ^11.2.0
+  google_fonts: ^8.2.1
+  flutter_local_notifications: ^22.3.3
+  package_info_plus: ^10.2.1
 
 dev_dependencies:
   flutter_test:

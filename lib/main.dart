@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:crop_disease_detector_app/crop_module.dart';
+import 'package:pesa_tracker/expense_module.dart';
+import 'package:student_management_app/student_module.dart';
 
 import 'identity_api.dart';
 
@@ -220,17 +222,21 @@ class _HubScreenState extends State<HubScreen> {
                 profile['linked'] == true ? 'Linked' : 'Not linked',
               ),
               leading: const Icon(Icons.apps),
-              onTap: profile['service'] == 'crop'
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const CropModule(),
-                      ),
-                    )
-                  : null,
+              onTap: () {
+                final Widget? app = switch (profile['service']) {
+                  'crop' => const CropModule(),
+                  'sms' => const StudentModule(),
+                  'expense' => const ExpenseModule(),
+                  _ => null,
+                };
+                if (app != null) {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => app),
+                  );
+                }
+              },
             ),
           ),
-        const SizedBox(height: 16),
-        const Text('SMS and Expense integration will be added next.'),
       ],
     );
   }
