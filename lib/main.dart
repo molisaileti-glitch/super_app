@@ -7,6 +7,7 @@ import 'package:pesa_tracker/expense_module.dart';
 import 'package:student_management_app/student_module.dart';
 
 import 'identity_api.dart';
+import 'hub_splash_screen.dart';
 
 void main() {
   runApp(const HubApp());
@@ -24,7 +25,7 @@ class HubApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: const HubScreen(),
+      home: const HubSplashScreen(next: HubScreen()),
     );
   }
 }
